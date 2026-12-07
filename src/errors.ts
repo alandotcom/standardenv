@@ -17,7 +17,7 @@ export class EnvValidationError extends Error {
     const header = `Environment validation failed (using ${vendor}):`;
     const formattedIssues = issues
       .map((issue) => {
-        const path = issue.path
+        const path = issue.path?.length
           ? issue.path
               .map((segment) => (typeof segment === "object" ? segment.key : segment))
               .join(".")
