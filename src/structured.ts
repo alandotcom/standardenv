@@ -182,11 +182,12 @@ export function envParse<T extends ConfigDefinition>(
     }
 
     if (validationResult.issues) {
+      // The env var name goes at the start of the path, where `EnvValidationError`
+      // prints it. The validator's message is kept as written.
       propertyIssues.push(
         ...validationResult.issues.map((issue) => ({
           ...issue,
           path: issue.path ? [property.env, ...issue.path] : [property.env],
-          message: `${property.env}: ${issue.message}`,
         })),
       );
 
